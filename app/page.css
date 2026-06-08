@@ -1,0 +1,727 @@
+/* --- PREMIUM ARCHITECTURAL DESIGN SYSTEM TOKENS --- */
+:root {
+  --color-black: #0a0602;
+  --color-dark-gray: #140e07;
+  --color-gold: #c49a30;
+  --color-gold-hover: #e0b33f;
+  --color-cream: #fbf9f4;
+  --color-muted: #8e857b;
+  
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- BASE STYLES --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- UI COMPONENTS / BUTTONS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 36px;
+  border-radius: 0;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.btn--sm {
+  padding: 12px 24px;
+  font-size: 11px;
+}
+
+.btn--lg {
+  padding: 22px 48px;
+  font-size: 14px;
+}
+
+.btn--primary {
+  background-color: var(--color-gold);
+  color: var(--color-black);
+  border: 1px solid var(--color-gold);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(196, 154, 48, 0.25);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-cream);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-cream);
+  transform: translateY(-2px);
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* --- GLOBAL SECTION TYPOGRAPHY --- */
+.section-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-cream);
+  margin-bottom: 24px;
+}
+
+.section-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-muted);
+  max-width: 480px;
+}
+
+.text-gold { color: var(--color-gold) !important; }
+.text-cream { color: var(--color-cream) !important; }
+
+/* --- HERO SECTION --- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+}
+
+.hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(10,6,2,0.4) 0%, rgba(10,6,2,0.95) 100%);
+}
+
+.hero__container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 24px 140px;
+  width: 100%;
+  text-align: center;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 18px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+  color: var(--color-gold);
+}
+
+.hero__badge-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7vw, 90px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.hero__title i {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.hero__subtitle {
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto 48px;
+  color: var(--color-cream);
+}
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+@media (max-width: 576px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero__actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+.hero__info-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(10, 6, 2, 0.9);
+  border-top: 1px solid rgba(196, 154, 48, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.hero__info-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .hero__info-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .taste, .story, .menu-overview, .reviews, .location, .instagram-section {
+    padding: 60px 0px !important;
+  }
+
+  .catering {
+    padding: 100px 0px !important;
+  }
+
+  .catering__actions {
+    flex-direction: column;
+  }
+
+  .footer {
+    padding-top: 60px !important;
+  }
+
+  .hero__container {
+    padding: 80px 24px 280px !important;
+  }
+
+}
+
+.hero__info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero__info-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.hero__info-val {
+  font-size: 14px;
+  color: var(--color-cream);
+  opacity: 0.9;
+}
+
+/* --- TASTE OF AMARIT GALLERY SECTION --- */
+.taste {
+  padding: 140px 0;
+  background-color: var(--color-black);
+}
+
+.taste__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: center;
+  gap: 80px;
+}
+
+@media (max-width: 991px) {
+  .taste__grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+.taste__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.taste__photo {
+  overflow: hidden;
+  position: relative;
+}
+
+.taste__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.taste__photo:hover img {
+  transform: scale(1.06);
+}
+
+.taste__photo--main {
+  grid-row: span 2;
+  height: 550px;
+}
+
+.taste__photo--sub1, .taste__photo--sub2 {
+  height: 263px;
+}
+
+@media (max-width: 576px) {
+  .taste__mosaic {
+    grid-template-columns: 1fr;
+  }
+  .taste__photo--main {
+    grid-row: span 1;
+    height: 350px;
+  }
+}
+
+/* --- OUR STORY SECTION --- */
+.story {
+  position: relative;
+  padding: 160px 0;
+  background-color: #1c140b;
+  overflow: hidden;
+}
+
+.story__card-wrapper {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .story__card-wrapper {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+.story__image {
+  height: 600px;
+  overflow: hidden;
+}
+
+.story__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .story__image {
+    height: 400px;
+  }
+}
+
+.story__text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-cream);
+  opacity: 0.75;
+  margin-bottom: 24px;
+}
+
+/* --- PILLARS MENU OVERVIEW SECTION --- */
+.menu-overview {
+  padding: 140px 0;
+  background-color: var(--color-black);
+}
+
+.menu-overview__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 70px;
+}
+
+@media (max-width: 768px) {
+  .menu-overview__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+.menu-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 991px) {
+  .menu-overview__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.menu-card {
+  background-color: var(--color-dark-gray);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: var(--transition-smooth);
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(196, 154, 48, 0.2);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.menu-card__img-container {
+  height: 250px;
+  overflow: hidden;
+}
+
+.menu-card__img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.menu-card:hover .menu-card__img-container img {
+  transform: scale(1.05);
+}
+
+.menu-card__content {
+  padding: 40px;
+}
+
+.menu-card__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: var(--color-cream);
+}
+
+.menu-card__description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.menu-overview__center-action {
+  text-align: center;
+}
+
+/* --- REVIEWS SECTION --- */
+.reviews {
+  padding: 140px 0;
+  background-color: #1c140b;
+}
+
+.reviews__top {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 991px) {
+  .reviews__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.review-card {
+  background-color: var(--color-black);
+  padding: 50px 40px;
+  border-left: 2px solid var(--color-gold);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-card__stars {
+  color: var(--color-gold);
+  font-size: 14px;
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+}
+
+.review-card__quote {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-cream);
+  opacity: 0.85;
+  margin-bottom: 32px;
+}
+
+.review-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review-card__author {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.review-card__source {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* --- CATERING PROFILE SECTION --- */
+.catering {
+  position: relative;
+  padding: 160px 0;
+}
+
+.catering__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.catering__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catering__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 6, 2, 0.85);
+}
+
+.catering__box {
+  max-width: 750px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.catering__desc {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-cream);
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.catering__actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+@media (max-width: 576px) {
+  .catering__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .catering__actions .btn {
+    width: 100%;
+  }
+}
+
+/* --- LOCATION & HOURS SECTION --- */
+.location {
+  padding: 140px 0;
+  background-color: var(--color-black);
+}
+
+.location__layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .location__layout {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+.location__map {
+  height: 550px;
+  background-color: var(--color-dark-gray);
+  border: 1px solid rgba(196, 154, 48, 0.1);
+}
+
+@media (max-width: 768px) {
+  .location__map {
+    height: 350px;
+  }
+}
+
+.location__block {
+  margin-bottom: 32px;
+}
+
+.location__subheading {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.location__text {
+  font-size: 16px;
+  color: var(--color-cream);
+}
+
+.location__hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 15px;
+}
+
+/* --- INSTAGRAM STREAM SECTION --- */
+.instagram-section {
+  padding: 100px 0;
+  background-color: #1c140b;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.instagram-section__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 576px) {
+  .instagram-section__top {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+
+.instagram-section__handle {
+  font-size: 18px;
+  color: var(--color-gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.instagram-section__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 991px) {
+  .instagram-section__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.instagram-section__cell {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.instagram-section__cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.instagram-section__cell:hover img {
+  transform: scale(1.05);
+}
