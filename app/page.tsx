@@ -260,16 +260,16 @@ export default function Home() {
         <div className="container">
           <div className="location__layout">
             <motion.div className="location__map" {...fadeUp}>
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.94165509923!2d-87.63124542340321!3d41.8747444651341!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e2cbfa35fc20f%3A0x7d025b3992a7e78e!2s600%20S%20Dearborn%20St%2C%20Chicago%2C%20IL%2060605!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen="" 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Amarit Location Map"
-              ></iframe>
+              <iframe
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.94165509923!2d-87.63124542340321!3d41.8747444651341!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e2cbfa35fc20f%3A0x7d025b3992a7e78e!2s600%20S%20Dearborn%20St%2C%20Chicago%2C%20IL%2060605!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+  width="100%"
+  height="100%"
+  style={{ border: 0 }}
+  allowFullScreen
+  loading="lazy"
+  referrerPolicy="no-referrer-when-downgrade"
+  title="Amarit Location Map"
+></iframe>
             </motion.div>
 
             <motion.div className="location__details" {...fadeUp}>
