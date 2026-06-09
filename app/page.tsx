@@ -178,7 +178,7 @@ export default function Home() {
 
             <motion.div className="menu-card" variants={fadeUp}>
               <div className="menu-card__img-container">
-                <img src="https://images.unsplash.com/photo-1541014741259-df549fa3335d?auto=format&fit=crop&w=800&q=80" alt="Artisanal Dim Sum and Starters" />
+                <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80" alt="Artisanal Dim Sum and Starters" />
               </div>
               <div className="menu-card__content">
                 <h3 className="menu-card__title">Appetizers & Small Plates</h3>
